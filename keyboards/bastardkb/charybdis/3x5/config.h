@@ -24,5 +24,6 @@
 //#define CHARYBDIS_DRAGSCROLL_REVERSE_X // inverts horizontal scrolling 
 #define CHARYBDIS_DRAGSCROLL_REVERSE_Y // inverts vertical scrolling
 
-#undef CHARYBDIS_AUTO_SNIPER_LAYER
-#define CHARYBDIS_AUTO_SNIPER_LAYER 8
+//not works :(
+//#undef CHARYBDIS_AUTO_SNIPER_LAYER
+//#define CHARYBDIS_AUTO_SNIPER_LAYER 8

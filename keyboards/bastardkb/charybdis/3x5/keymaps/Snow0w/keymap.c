@@ -160,6 +160,13 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 register_code(KC_LALT); tap_code16(KC_KP_6); tap_code16(KC_KP_3); unregister_code(KC_LALT);
             }
             return false;
+        case LT(8, KC_C):
+            if (!record->tap.count && record->event.pressed) { // if pressed (not tapped)
+            charybdis_set_pointer_sniping_enabled(true);
+                return true;
+            }
+            charybdis_set_pointer_sniping_enabled(false); // if release
+            return true;
         default:
             return true;
     }
@@ -171,9 +178,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         //,-----------------------------------------------------.                    ,-----------------------------------------------------.
         KC_Q, KC_W, KC_E, KC_R, KC_T, KC_Y, KC_U, KC_I, KC_O, KC_P,
         //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-        MT(MOD_RGUI, KC_A), MT(MOD_LALT, KC_S), MT(MOD_LCTL, KC_D), MT(MOD_LSFT, KC_F), KC_G, KC_H, MT(MOD_RSFT, KC_J), MT(MOD_LCTL, KC_K), MT(MOD_LALT, KC_L), MT(MOD_RGUI, KC_SCLN),
+        MT(MOD_RGUI, KC_A), MT(MOD_LALT, KC_S), MT(MOD_LCTL, KC_D), MT(MOD_LSFT, KC_F), KC_G, KC_H, MT(MOD_RSFT, KC_J), MT(MOD_RCTL, KC_K), MT(MOD_LALT, KC_L), MT(MOD_RGUI, KC_SCLN),
         //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-        LT(8, KC_Z), KC_X, KC_C, KC_V, KC_B, KC_N, KC_M, KC_COMM, KC_DOT, KC_SLSH,
+        KC_Z, KC_X, LT(8, KC_C), KC_V, KC_B, KC_N, KC_M, KC_COMM, KC_DOT, KC_SLSH,
         //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
                               MT(MOD_RGUI, KC_TAB), LT(1, KC_ESC), LT(2, KC_SPC), KC_ENT, MT(MOD_LALT, KC_BSPC)
 
@@ -220,9 +227,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         //,-----------------------------------------------------.                    ,-----------------------------------------------------.
         KC_Q, KC_W, KC_E, KC_R, KC_T, KC_Y, KC_U, KC_I, KC_O, KC_P,
         //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-        MT(MOD_RGUI, KC_A), MT(MOD_LALT, KC_S), MT(MOD_LCTL, KC_D), MT(MOD_LSFT, KC_F), KC_G, KC_H, MT(MOD_RSFT, KC_J), MT(MOD_LCTL, KC_K), MT(MOD_LALT, KC_L), MT(MOD_RGUI, KC_SCLN),
+        MT(MOD_RGUI, KC_A), MT(MOD_LALT, KC_S), MT(MOD_LCTL, KC_D), MT(MOD_LSFT, KC_F), KC_G, KC_H, MT(MOD_RSFT, KC_J), MT(MOD_RCTL, KC_K), MT(MOD_LALT, KC_L), MT(MOD_RGUI, KC_SCLN),
         //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-        LT(8, KC_Z), KC_X, KC_C, KC_V, KC_B, KC_N, KC_M, KC_COMM, KC_DOT, KC_SLSH,
+        KC_Z, KC_X, LT(8, KC_C), KC_V, KC_B, KC_N, KC_M, KC_COMM, KC_DOT, KC_SLSH,
         //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
                               MT(MOD_LCTL, KC_TAB), LT(5, KC_ESC), LT(6, KC_SPC), KC_ENT, MT(MOD_LALT, KC_BSPC)
 
@@ -271,7 +278,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
         XXXXXXX, KC_LEFT_ALT, KC_LEFT_CTRL, KC_LEFT_SHIFT, S_D_RMOD, DPI_RMOD, MS_BTN1, MS_BTN2, MS_BTN3, XXXXXXX,
         //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-        _______, DRGSCRL, SNIPING, XXXXXXX, XXXXXXX, XXXXXXX, MS_BTN1, MS_BTN2, MS_BTN3, XXXXXXX,
+        XXXXXXX, SNIPING, _______, DRGSCRL, XXXXXXX, XXXXXXX, KC_LEFT_SHIFT, KC_LEFT_CTRL, KC_LEFT_ALT, KC_LEFT_GUI,
         //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
         MS_BTN3, MS_BTN1, MS_BTN2, XXXXXXX, XXXXXXX
         //`--------------------------'  `--------------------------'
@@ -295,13 +302,13 @@ enum combos {
 };
 
 const uint16_t PROGMEM mac_slash[] = {KC_COMM, KC_DOT, COMBO_END};
-const uint16_t PROGMEM mac_backslash[] = {KC_X, KC_C, COMBO_END};
+const uint16_t PROGMEM mac_backslash[] = {KC_X, LT(8, KC_C), COMBO_END};
 const uint16_t PROGMEM mac_left_triag[] = {MT(MOD_LALT, KC_S), MT(MOD_LCTL, KC_D), COMBO_END};
-const uint16_t PROGMEM mac_right_triag[] = {MT(MOD_LCTL, KC_K), MT(MOD_LALT, KC_L), COMBO_END};
-const uint16_t PROGMEM mac_left_bracket[] = {KC_C, KC_V, COMBO_END};
+const uint16_t PROGMEM mac_right_triag[] = {MT(MOD_RCTL, KC_K), MT(MOD_LALT, KC_L), COMBO_END};
+const uint16_t PROGMEM mac_left_bracket[] = {LT(8, KC_C), KC_V, COMBO_END};
 const uint16_t PROGMEM mac_right_bracket[] = {KC_M, KC_COMM, COMBO_END};
 const uint16_t PROGMEM mac_left_parent[] = {MT(MOD_LCTL, KC_D), MT(MOD_LSFT, KC_F), COMBO_END};
-const uint16_t PROGMEM mac_right_parent[] = {MT(MOD_RSFT, KC_J), MT(MOD_LCTL, KC_K), COMBO_END};
+const uint16_t PROGMEM mac_right_parent[] = {MT(MOD_RSFT, KC_J), MT(MOD_RCTL, KC_K), COMBO_END};
 const uint16_t PROGMEM mac_left_brace[] = {KC_E, KC_R, COMBO_END};
 const uint16_t PROGMEM mac_right_brace[] = {KC_U, KC_I, COMBO_END};
 const uint16_t PROGMEM change_layout_combo[] = {KC_R, KC_T, KC_Y, KC_U, COMBO_END};
